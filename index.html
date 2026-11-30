@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050a1f">
+<title>Kamera Koşusu</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="game" aria-label="Kamera Koşusu oyun alanı"></canvas>
+
+  <!-- Oyun göstergesi -->
+  <div id="hud" class="hud hidden">
+    <div class="hud-left">
+      <span class="chip" id="hudLevel">Bölüm 1</span>
+      <span class="chip coin">⟨/⟩ <b id="hudCoins">0</b></span>
+      <span class="chip" id="hudLives">❤️❤️❤️</span>
+    </div>
+    <div class="hud-mid">
+      <div class="bar"><span id="hudBar"></span></div>
+      <small id="hudDist">0 / 250 m</small>
+    </div>
+    <div class="hud-right">
+      <button type="button" id="btnPause" class="chip btn" title="Duraklat">⏸</button>
+    </div>
+  </div>
+
+  <!-- Kamera önizleme -->
+  <div id="camBox" class="cam hidden">
+    <canvas id="camPreview" width="192" height="144"></canvas>
+    <span id="camStatus" class="cam-status">🟡 Kamera hazırlanıyor</span>
+  </div>
+
+  <div id="countdown" class="countdown hidden"></div>
+  <div id="pauseNote" class="pause-note hidden">🙋 Seni göremiyorum — kameranın önüne geç</div>
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Giriş ekranı -->
+  <section id="menu" class="screen">
+    <div class="panel">
+      <div class="logo">🤖</div>
+      <h1>Kamera Koşusu</h1>
+      <p class="lead">Robot <b>Bit</b>, Veri Otoyolu'nda koşuyor! Kameranın önünde <b>sola, ortaya veya sağa</b> geç; Bit de seninle şerit değiştirsin.
+        <b>Zıpla</b> ya da <b>kollarını kaldır</b> → Bit zıplar. <b>Çömel</b> → Bit eğilir.</p>
+      <div class="legend">
+        <span><i class="sw red"></i> HATA bariyeri: zıpla</span>
+        <span><i class="sw orange"></i> FIREWALL kapısı: eğil</span>
+        <span><i class="sw purple"></i> Veri bloğu: şerit değiştir</span>
+        <span><i class="sw gold"></i> ⟨/⟩ kod parçası: topla</span>
+      </div>
+      <div class="actions">
+        <button type="button" id="btnCamera" class="primary">📷 Kamerayla Oyna</button>
+        <button type="button" id="btnKeyboard" class="ghost">⌨️ Klavyeyle Oyna</button>
+      </div>
+      <p class="privacy">🔒 Kamera görüntün yalnızca bu bilgisayarda işlenir; hiçbir yere gönderilmez ve kaydedilmez.</p>
+      <h3>Bölüm seç</h3>
+      <div id="levels" class="levels"></div>
+      <details class="settings">
+        <summary>⚙️ Ayarlar</summary>
+        <label>Kamera hassasiyeti <input type="range" id="optSens" min="1" max="10" value="5"> <b id="optSensVal">5</b></label>
+        <label><input type="checkbox" id="optSound" checked> Ses efektleri</label>
+        <button type="button" id="btnRecal" class="ghost">🎯 Kamerayı yeniden kalibre et</button>
+        <p class="hint">Görüntü titriyorsa hassasiyeti düşür, seni geç algılıyorsa artır. Arkanda hareket eden kimse olmasın; aydınlık bir ortam en iyisidir.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Kalibrasyon -->
+  <section id="calib" class="screen hidden">
+    <div class="panel calib">
+      <h2 id="calibTitle">Kalibrasyon</h2>
+      <canvas id="calibPreview" width="384" height="288"></canvas>
+      <p id="calibText" class="calib-text">Kamera açılıyor…</p>
+      <div class="calib-steps"><span id="step1">1. Kadrajdan çık</span><span id="step2">2. Ortada dik dur</span><span id="step3">3. Koş!</span></div>
+      <div class="actions"><button type="button" id="btnCalibCancel" class="ghost">Vazgeç</button></div>
+    </div>
+  </section>
+
+  <!-- Bölüm sonu -->
+  <section id="result" class="screen hidden">
+    <div class="panel">
+      <div id="resIcon" class="logo">🏁</div>
+      <h2 id="resTitle">Bölüm tamamlandı!</h2>
+      <div id="resStars" class="stars">★★★</div>
+      <div class="res-grid">
+        <div><small>Mesafe</small><b id="resDist">0 m</b></div>
+        <div><small>Kod parçası</small><b id="resCoins">0</b></div>
+        <div><small>XP</small><b id="resXp">0</b></div>
+      </div>
+      <div class="actions">
+        <button type="button" id="btnNext" class="primary">Sonraki Bölüm ▶</button>
+        <button type="button" id="btnRetry" class="ghost">↻ Tekrar</button>
+        <button type="button" id="btnMenu" class="ghost">☰ Bölümler</button>
+      </div>
+    </div>
+  </section>
+</div>
+<script src="./vision.js"></script>
+<script src="./game.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
